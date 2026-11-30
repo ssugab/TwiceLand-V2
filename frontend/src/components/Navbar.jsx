@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import { assets } from '../assets/assets'
+import TwiceLogo from './icons/TwiceLogo'
 
 const Navbar = () => {
   const navLinks = [
     { name: 'Profile', path: '/profile' },
     { name: 'Discography', path: '/discography' },
-    { name: 'Music Videos', path: '/' },
-    { name: 'Gallery', path: '/' },
+    { name: 'Music Videos', path: '/music-videos' },
+    { name: 'Gallery', path: '/gallery' },
     { name: 'News', path: '/news' },
   ];
 
@@ -35,45 +36,82 @@ const Navbar = () => {
   const isScrolled = effectiveProgress > 0.99; // Background navbar muncul saat menu hampir sampai atas
 
   // Hitung posisi Y secara dinamis: dari 42vh turun perlahan ke 0vh
-  const currentTranslateY = (1 - effectiveProgress) * 2;
+  const currentTranslateY = (1 - effectiveProgress) * 4;
 
   return (
-    <div className='fixed top-0 left-0 right-0 z-50 p-2 flex justify-center items-center pointer-events-none'>
-      <div
-        className={`w-300 p-2.5 flex justify-between rounded-2xl items-center transition-all duration-500 pointer-events-auto
-        ${isScrolled ? 'bg-accent2 rounded-2xl shadow-md backdrop-blur-sm' : 'bg-transparent ease-out'}`}
-      >
-        {/* Logo TWICE */}
-        <Link to='/' style={{
-          transform: `translateY(${currentTranslateY}vh)`,
-        }}
-          className='flex space-x-10 ml-12 will-change-transform'
-        >
-          <img
-            src={assets.Twicelogo}
-            alt="Twice Logo"
-            className='w-12 h-12 hover:scale-110 transition-transform duration-300'
-          />
-        </Link>
+    <div className='fixed top-0 left-0 right-0 z-50 flex justify-center items-start pointer-events-none'>
+      {/* Notch Island Container */}
+      <div className='relative flex items-start pointer-events-auto'>
 
-        {/* Menu Navigasi: Bergerak real-time mengikuti scroll */}
+        {/* Sayap Lengkung Kiri Atas (Inverted Curve Left) */}
         <div
-          style={{
-            transform: `translateY(${currentTranslateY}vh)`,
-          }}
-          className='flex space-x-10 mr-12 will-change-transform'
+          className={`absolute top-0 -left-6 w-6 h-6 pointer-events-none transition-all duration-500 ease-in-out overflow-hidden
+            ${isScrolled ? 'opacity-100' : 'opacity-0'}`}
         >
-          {navLinks.map((item, index) => (
-            <Link
-              key={index}
-              to={item.path}
-              className={`text-sm font-display-bold hover:text-accent transition-colors duration-300
-                ${isScrolled ? 'text-matteblack' : 'text-offwhite drop-shadow-md'}`}
-            >
-              {item.name}
-            </Link>
-          ))}
+          <svg viewBox="0 0 24 24" className="w-full h-full fill-matteblack">
+            <path d="M24 0 L24 24 A 24 24 0 0 0 0 0 Z" />
+          </svg>
         </div>
+
+        {/* Main Navbar Bar */}
+        <div
+          className={`max-w-5xl px-10 py-2.5 flex justify-between items-center transition-colors duration-500 ease-in-out
+            rounded-b-3xl rounded-t-none
+            ${isScrolled
+              ? 'bg-matteblack shadow-lg border-b border-accent'
+              : 'bg-transparent ease-out border-transparent'
+            }`}
+        >
+          {/* Logo TWICE */}
+          <NavLink
+            to='/'
+            style={{
+              transform: `translateY(${currentTranslateY}vh)`,
+            }}
+            className='flex items-center space-x-3 mr-14 will-change-transform'
+          >
+            <TwiceLogo
+              className={`w-10 h-auto text-accent transition-all duration-300 hover:scale-110 animate-neon-pulse`
+              }
+              glow={isHomePage}
+            />
+          </NavLink>
+
+          {/* Menu Navigasi: Bergerak real-time mengikuti scroll */}
+          <div
+            style={{
+              transform: `translateY(${currentTranslateY}vh)`,
+            }}
+            className='flex items-center space-x-8 will-change-transform'
+          >
+            {navLinks.map((item, index) => (
+              <NavLink
+                key={index}
+                to={item.path}
+                className={({ isActive }) => `
+                  text-sm font-mayeka transition-colors duration-300 relative
+                  ${isActive
+                    ? 'text-accent2' // Warna aktif
+                    : isScrolled ? 'text-offwhite/90 hover:text-white' : 'text-offwhite drop-shadow-md'
+                  }
+                `}
+              >
+                {item.name}
+              </NavLink>
+            ))}
+          </div>
+        </div>
+
+        {/* Sayap Lengkung Kanan Atas (Inverted Curve Right) */}
+        <div
+          className={`absolute top-0 -right-6 w-6 h-6 pointer-events-none transition-all duration-500 ease-in-out flex
+            ${isScrolled ? 'opacity-100' : 'opacity-0'}`}
+        >
+          <svg viewBox="0 0 24 24" className="w-full h-full fill-matteblack">
+            <path d="M0 0 L0 24 A 24 24 0 0 1 24 0 Z" />
+          </svg>
+        </div>
+
       </div>
     </div>
   )
