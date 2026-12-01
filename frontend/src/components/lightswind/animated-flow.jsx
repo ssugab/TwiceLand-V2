@@ -102,7 +102,8 @@ float wp_noise(vec2 p) {
 float wp_fbm(vec2 p) {
     float a = 0.55;
     float s = 0.0;
-    for (int i = 0; i < 4; i++) {
+    // Dioptimasi dari 4 octave menjadi 3 octave untuk memotong 25% kalkulasi noise per pixel
+    for (int i = 0; i < 3; i++) {
         s += a * wp_noise(p);
         p *= 2.05;
         a *= 0.45;
@@ -340,9 +341,9 @@ export function AnimatedFlow({
     let cachedRect = canvas.getBoundingClientRect();
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
-      const width = Math.floor(canvas.clientWidth * dpr);
-      const height = Math.floor(canvas.clientHeight * dpr);
+      const dpr = Math.min((window.devicePixelRatio || 1) * 0.75, 1.0);
+      const width = Math.max(1, Math.floor(canvas.clientWidth * dpr));
+      const height = Math.max(1, Math.floor(canvas.clientHeight * dpr));
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width;
         canvas.height = height;
