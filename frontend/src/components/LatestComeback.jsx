@@ -26,14 +26,7 @@ const LatestComeback = () => {
     "#000000", // 5. Deep Space Black
   ];
 
-  // ─── SCROLL-DRIVEN PULL-UP ──────────────────────────────────────────────────
-  // useScroll melacak posisi scroll window secara global
-  const { scrollY } = useScroll();
-
-  // Map scrollY → Y offset section:
-  //   scrollY = 0px          → section 100px lebih rendah dari posisi normal
-  //   scrollY = 60% viewport → section di posisi normal (y = 0)
-  // Menggunakan nilai aman: 600 ≈ 60% dari viewport 1000px
+  const { scrollY } = useScroll(); // useScroll melacak posisi scroll window secara global
   const rawY = useTransform(scrollY, [0, 600], [100, 0]);
 
   // useSpring: konversi linear motion value ke gerakan elastis fisik
@@ -44,10 +37,9 @@ const LatestComeback = () => {
     mass: 0.8,      // inersia: sedikit lebih ringan dari default
   });
 
-  // Opacity terikat scroll: 0.6 saat di atas → 1.0 saat section masuk view
   const opacity = useTransform(scrollY, [0, 300], [0.6, 1]);
 
-  // ─── PARALLAX BACKGROUND ────────────────────────────────────────────────────
+  // ─── PARALLAX BACKGROUND
   const sectionRef = useRef(null);
   const parallaxLayerRef = useRef(null);
 
@@ -124,11 +116,7 @@ const LatestComeback = () => {
         />
       </div>
 
-      {/*
-       * CONTENT LAYER
-       * - position: relative z-10 → scroll normal, di atas background parallax
-       * - Seluruh konten section berada di sini
-       */}
+      {/* CONTENT LAYER */}
       <div className="relative z-10 pt-24 pb-32 px-4 sm:px-6 md:px-12">
         <div className="max-w-6xl mx-auto">
 
@@ -152,25 +140,24 @@ const LatestComeback = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="relative rounded-3xl overflow-hidden bg-white/[0.06] hover:bg-white/[0.08] border border-white/20 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all duration-500"
+            className="relative rounded-3xl overflow-hidden bg-matteblack/70 hover:bg-matteblack/80 border border-white/20 backdrop-blur-md shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all duration-500"
           >
-            <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[500px]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 lg:h-[520px]">
 
               {/* Left Column: Media / Album Artwork with Depth */}
-              <div className="relative lg:col-span-7 h-72 sm:h-96 lg:h-auto overflow-hidden">
+              <div className="relative lg:col-span-7 h-72 sm:h-96 lg:h-full overflow-hidden">
                 <motion.img
                   src={assets.cb}
                   alt="TWICE Latest Comeback"
                   loading="lazy"
-                  className="w-full h-full object-cover object-center filter brightness-[0.92]"
+                  className="absolute inset-0 w-full h-full object-cover object-center"
                   whileHover={{ scale: 1.03 }}
                   transition={{ duration: 0.6, ease: "easeOut" }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-matteblack/90 via-matteblack/30 lg:bg-gradient-to-r lg:from-transparent lg:to-matteblack/90 pointer-events-none" />
               </div>
 
               {/* Right Column: Album Details & Actions */}
-              <div className="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between">
+              <div className="lg:col-span-5 h-full p-6 sm:p-10 flex flex-col justify-between overflow-y-auto">
                 <div>
                   <span className="text-xs sm:text-sm font-heading text-accent2 uppercase tracking-widest block mb-2 font-bold">
                     TWICE 13th Mini Album
@@ -180,9 +167,9 @@ const LatestComeback = () => {
                     The Story Goes On
                   </h1>
 
-                  <p className="text-offwhite/80 font-body text-sm sm:text-base leading-relaxed mb-6">
+                  {/* <p className="text-offwhite/80 font-body text-sm sm:text-base leading-relaxed mb-6">
                     Experience the powerful vocals, dynamic choreography, and unforgettable melodies from TWICE's latest worldwide chapter.
-                  </p>
+                  </p> */}
 
                   {/* Primary Stream Button with high contrast */}
                   <motion.a

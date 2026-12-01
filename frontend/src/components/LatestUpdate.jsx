@@ -1,7 +1,9 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { allUpdatesData as fallbackData, ALL_MONTHS } from '../data/newsData';
+import { api } from '../services/api'; //getUpdateFromApi variabel name api.js
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { allUpdatesData, ALL_MONTHS } from '../data/newsData';
+// import { allUpdatesData, ALL_MONTHS } from '../data/newsData';
 
 /**
  * LatestUpdates Component (Homepage)
@@ -14,14 +16,31 @@ import { allUpdatesData, ALL_MONTHS } from '../data/newsData';
  */
 const LatestUpdates = () => {
   const CURRENT_YEAR = '2026';
+  const [updatesData, setUpdatesData] = useState(fallbackData); //default fallback lokal data
   const [selectedMonth, setSelectedMonth] = useState('All');
+  const [isLoading, setIsLoading] = useState(true);
 
-  // Ambil hanya data tahun berjalan (2026)
+  // Ambil data dari PGSQL via laravel saat pertama kali dibuka
+  useEffect(() => {
+    async function loadData() {
+      setIsLoading(true);
+      const response = await api.get('/updates'); // Mengarah ke baseURL + /updates
+      const apiData = response.data.data || response.data;
+
+      if (apiData && apiData.length > 0) {
+        setUpdatesData(apiData);
+      }
+      setIsLoading(false);
+    }
+    loadData();
+  }, []);
+
+  // Filter hanya data tahun berjalan (2026) dari database / fallback
   const currentYearUpdates = useMemo(() => {
-    return allUpdatesData.filter((item) => item.year === CURRENT_YEAR);
-  }, [CURRENT_YEAR]);
+    return (updatesData || []).filter((item) => String(item.year) === CURRENT_YEAR);
+  }, [updatesData, CURRENT_YEAR]);
 
-  // Ekstrak bulan-bulan aktif di tahun 2026
+  // Ekstrak bulan-bulan aktif di tahun 2026 yang memiliki agenda
   const activeMonthsIn2026 = useMemo(() => {
     const monthsWithData = new Set(currentYearUpdates.map((item) => item.month));
     return ['All', ...ALL_MONTHS.filter((m) => m !== 'All' && monthsWithData.has(m))];
@@ -58,22 +77,19 @@ const LatestUpdates = () => {
             <div className="flex items-center gap-3 mb-2">
               <span className="w-8 h-[3px] bg-matteblack" />
               <span className="text-xs md:text-sm font-heading tracking-widest uppercase text-matteblack font-bold flex items-center gap-2">
-                <span>🗓️</span> TWICE 2026 Official Calendar & Schedule
+                TWICE Calendar & Schedule
               </span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-display-bold text-matteblack tracking-tight">
               Latest Updates
             </h2>
-            <p className="mt-1 text-sm sm:text-base text-matteblack/85 font-body">
-              Agenda rilis album, tur dunia, dan jadwal terkini member TWICE untuk tahun <strong>{CURRENT_YEAR}</strong>.
-            </p>
           </div>
 
           {/* Badge Penanda Tahun Berjalan */}
-          <div className="flex items-center gap-2.5 bg-matteblack text-white px-5 py-2.5 rounded-2xl shadow-md self-start md:self-auto">
-            <span className="w-2.5 h-2.5 rounded-full bg-accent animate-pulse" />
-            <span className="text-xs sm:text-sm font-heading tracking-wider uppercase font-bold">
-              Current Era: {CURRENT_YEAR}
+          <div className="flex items-center gap-2.5 bg-matteblack text-white px-3 py-2 rounded-sm shadow-md self-start md:self-auto">
+            <span className={`w-2.5 h-2.5 rounded-full ${isLoading ? 'bg-amber-400' : 'bg-accent'} animate-pulse`} />
+            <span className="text-xs sm:text-sm font-mayeka tracking-wider uppercase font-bold">
+              {isLoading ? 'Syncing...' : `${CURRENT_YEAR}`}
             </span>
           </div>
         </div>
@@ -114,24 +130,24 @@ const LatestUpdates = () => {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.92, y: -20 }}
                   transition={{ duration: 0.35, ease: 'easeOut' }}
-                  className="group flex flex-col rounded-3xl bg-white text-matteblack shadow-[0_12px_32px_rgba(180,60,10,0.18)] hover:shadow-[0_18px_45px_rgba(180,60,10,0.28)] overflow-hidden transition-all duration-300 hover:-translate-y-2 border border-black/5"
+                  className="group flex flex-col rounded bg-white text-matteblack shadow-[0_12px_32px_rgba(180,60,10,0.18)] hover:shadow-[0_18px_45px_rgba(180,60,10,0.28)] overflow-hidden transition-all duration-300 hover:-translate-y-2 border border-black/5"
                 >
                   {/* Image Frame dengan Badge Kalender di atasnya */}
                   <div className="relative h-56 w-full overflow-hidden bg-black/5">
                     <img
-                      src={update.image}
+                      src={update.image_url || update.image}
                       alt={update.title}
                       loading="lazy"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none" />
 
-                    {/* Category Tag di pojok kanan atas */}
+                    {/* Category Tag di pojok kanan atas 
                     <div className="absolute top-4 right-4">
-                      <span className="px-3 py-1 rounded-full bg-matteblack/80 backdrop-blur-md text-white text-[11px] font-heading font-bold uppercase tracking-wider shadow-sm">
+                      <span className="px-3 py-1 rounded bg-matteblack/80 backdrop-blur-md text-white text-[11px] font-heading font-bold uppercase tracking-wider shadow-sm">
                         {update.category}
                       </span>
-                    </div>
+                    </div> */}
                   </div>
 
                   {/* Body Konten Kalender */}
@@ -139,10 +155,9 @@ const LatestUpdates = () => {
                     <div>
                       {/* Tanggal Lengkap Format Kalender */}
                       <div className="flex items-center gap-1.5 text-xs text-matteblack/60 font-body mb-2.5 font-semibold">
-                        <span>🗓️</span>
                         <span>{update.date}</span>
                         <span>•</span>
-                        <span className="text-accent font-heading font-bold">{update.category}</span>
+                        <span className="text-accent font-heading font-mayeka">{update.category}</span>
                       </div>
 
                       <h3 className="text-lg font-heading text-matteblack group-hover:text-accent transition-colors duration-200 mb-3 leading-snug font-bold">
@@ -155,13 +170,12 @@ const LatestUpdates = () => {
                     </div>
 
                     {/* Footer Kartu Kalender: Read Detail */}
-                    <div className="pt-4 border-t border-black/10 flex items-center justify-between">
-
+                    <div className="pt-4 border-t border-black/10 flex items-center">
                       <a
                         href="#"
                         className="inline-flex items-center gap-1 text-xs font-heading text-matteblack group-hover:text-accent font-bold tracking-wider uppercase transition-colors"
                       >
-                        <span>View Schedule</span>
+                        <span>READ</span>
                         <span className="group-hover:translate-x-1 transition-transform duration-200">→</span>
                       </a>
                     </div>
@@ -175,15 +189,15 @@ const LatestUpdates = () => {
                 className="col-span-full py-16 text-center text-matteblack/70 font-body font-medium bg-white/40 rounded-3xl border border-black/10"
               >
                 <p className="text-2xl mb-2">📅</p>
-                <p className="text-base font-heading font-bold">Tidak ada agenda jadwal untuk periode ini di tahun 2026.</p>
-                <p className="text-xs text-matteblack/60 mt-1">Coba pilih bulan lain atau jelajahi arsip tahun sebelumnya di halaman News.</p>
+                <p className="text-base font-heading font-bold">No Schedule Updates in this Month.</p>
+                <p className="text-xs text-matteblack/60 mt-1">Please check back soon for the latest updates.</p>
               </motion.div>
             )}
           </AnimatePresence>
         </motion.div>
 
         {/* BANNER NAVIGASI KE HALAMAN NEWS (ARCHIVE 2023 - 2025) */}
-        <div className="mt-16 p-6 sm:p-8 rounded-3xl bg-white/90 shadow-xl border border-black/10 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="mt-16 p-6 sm:p-8 rounded bg-white/90 shadow-xl border border-black/10 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
             <span className="text-xs font-heading uppercase text-accent font-bold tracking-widest block mb-1">
               Historical Timeline
@@ -191,14 +205,11 @@ const LatestUpdates = () => {
             <h3 className="text-xl sm:text-2xl font-subtitle text-matteblack">
               Looking for Past Eras & Previous Years?
             </h3>
-            <p className="text-sm text-matteblack/70 font-body mt-1">
-              Jelajahi arsip lengkap berita, pencapaian Billboard, dan dokumentasi tur TWICE dari tahun 2023 hingga 2025.
-            </p>
           </div>
 
           <Link
             to="/news"
-            className="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-matteblack text-white hover:bg-accent font-heading text-xs sm:text-sm font-bold tracking-wider uppercase shadow-md transition-all duration-300 hover:scale-105"
+            className="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-accent2 text-white hover:bg-accent font-heading text-xs sm:text-sm font-bold tracking-wider uppercase shadow-md transition-all duration-300 hover:scale-105"
           >
             <span>Explore All News & Archives</span>
             <span className="text-base font-body mb-1">→</span>
