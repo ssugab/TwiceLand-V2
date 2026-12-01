@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
-import { assets } from '../assets/assets'
+
 import TwiceLogo from './icons/TwiceLogo'
 
 const Navbar = () => {
@@ -68,10 +68,10 @@ const Navbar = () => {
             style={{
               transform: `translateY(${currentTranslateY}vh)`,
             }}
-            className='flex items-center space-x-3 mr-14 will-change-transform'
+            className='flex items-center space-x-3 mr-12 will-change-transform'
           >
             <TwiceLogo
-              className={`w-10 h-auto text-accent transition-all duration-300 hover:scale-110 animate-neon-pulse`
+              className={`w-10 h-auto text-accent transition-all duration-300 hover:scale-110`
               }
               glow={isHomePage}
             />
