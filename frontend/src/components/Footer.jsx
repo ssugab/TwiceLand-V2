@@ -1,5 +1,8 @@
 import React from 'react';
-import { assets } from '../assets/assets';
+import { NavLink } from 'react-router-dom';
+import TwiceLogo from './icons/TwiceLogo';
+import { FaSpotify, FaYoutube, FaInstagram, FaTwitter } from "react-icons/fa";
+
 
 /**
  * Footer Component
@@ -13,46 +16,66 @@ import { assets } from '../assets/assets';
 const Footer = () => {
   return (
     <footer
-      className="relative pt-20 pb-16 px-4 sm:px-6 md:px-12 text-white overflow-hidden"
+      className="relative pt-40 pb-16 px-4 sm:px-6 md:px-12 text-white overflow-hidden"
       style={{ backgroundColor: '#FF337A' }} // Solid Modern Neon Magenta
     >
-      <div className="max-w-6xl mx-auto relative z-10">
+      {/* Top Bridge: Dissolve dari Dark Glass (#120E16) ke Solid Magenta (#FF337A)
+          Gradient multi-stop: dark → semi-dark → transparent, lalu warna Footer magenta mengambil alih */}
+      <div
+        className="absolute top-0 left-0 right-0 pointer-events-none z-10"
+        style={{
+          height: '10rem',
+          background: 'linear-gradient(to bottom, #120E16 0%, #120E16 10%, rgba(18,14,22,0.7) 40%, rgba(18,14,22,0.2) 70%, transparent 100%)'
+        }}
+      />
+
+      <div className="max-w-6xl mx-auto relative z-20">
 
         {/* Top Showcase Banner */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 pb-12 border-b border-white/20">
           <div className="flex items-center gap-4">
-            <img
-              src={assets.Twicelogo}
-              alt="TWICE Logo"
-              className="w-16 h-16 drop-shadow-md filter brightness-0 invert"
-            />
+            <NavLink
+              to='/'
+              className='flex items-center space-x-3 mr-5 will-change-transform'
+            >
+              <TwiceLogo
+                className="w-22 h-auto text-accent
+                  animate-neon-pulse
+                  transition-all duration-300
+                  hover:[animation-play-state:paused]
+                  hover:scale-110
+                  hover:drop-shadow-[0_0_20px_rgba(255,255,255,0.95)]
+                  cursor-pointer"
+              />
+            </NavLink>
             <div>
               <h2 className="text-3xl sm:text-4xl font-title leading-none">
                 TWICELAND
               </h2>
               <p className="text-xs sm:text-sm font-heading tracking-widest uppercase text-white/90 mt-1">
-                One In A Million • Official Fan Hub
+                One In A Million
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href="https://open.spotify.com/artist/7n2YcHowBYUVWzKQ4b3CJ7"
-              target="_blank"
-              rel="noreferrer"
-              className="px-5 py-2.5 rounded-full bg-matteblack text-white hover:bg-white hover:text-matteblack font-heading text-xs uppercase tracking-wider font-bold transition-all shadow-md cursor-pointer"
-            >
-              Spotify ↗
-            </a>
-            <a
-              href="https://www.youtube.com/@TWICE"
-              target="_blank"
-              rel="noreferrer"
-              className="px-5 py-2.5 rounded-full bg-white text-matteblack hover:bg-matteblack hover:text-white font-heading text-xs uppercase tracking-wider font-bold transition-all shadow-md cursor-pointer"
-            >
-              YouTube ↗
-            </a>
+          <div className="flex flex-wrap items-center gap-4">
+            {[
+              { icon: FaSpotify, href: 'https://open.spotify.com/artist/7n2YcHowBYUVWzKQ4b3CJ7', label: 'Spotify', hover: 'hover:text-green-400' },
+              { icon: FaYoutube, href: 'https://www.youtube.com/@TWICE', label: 'YouTube', hover: 'hover:text-red-400' },
+              { icon: FaInstagram, href: 'https://www.instagram.com/twicetagram', label: 'Instagram', hover: 'hover:text-pink-300' },
+              { icon: FaTwitter, href: 'https://twitter.com/JYPETWICE', label: 'Twitter', hover: 'hover:text-sky-300' },
+            ].map(({ icon: Icon, href, label, hover }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={label}
+                className={`text-white ${hover} transition-colors duration-300`}
+              >
+                <Icon className="w-10 h-10" />
+              </a>
+            ))}
           </div>
         </div>
 
@@ -63,7 +86,7 @@ const Footer = () => {
               Explore
             </h4>
             <ul className="space-y-2 text-sm font-body">
-              <li><a href="#latest-comeback" className="hover:underline">Latest Era</a></li>
+              <li><a href="#latest-comeback" className="hover:underline">Latest Updates</a></li>
               <li><a href="#latest-updates" className="hover:underline">News & Schedule</a></li>
               <li><a href="#members" className="hover:underline">Nine Members</a></li>
               <li><a href="/discography" className="hover:underline">Discography</a></li>
@@ -80,20 +103,6 @@ const Footer = () => {
               <li><span className="text-white/90">Jihyo Solo</span></li>
               <li><span className="text-white/90">Tzuyu Solo</span></li>
             </ul>
-          </div>
-
-          <div>
-            <h4 className="text-xs font-heading font-bold uppercase tracking-widest text-white/70 mb-3">
-              Official Colors
-            </h4>
-            <div className="flex items-center gap-2 mt-2">
-              <span className="w-5 h-5 rounded-full bg-[#FCCFA6] border border-white/40 shadow-sm" title="Apricot" />
-              <span className="text-xs font-heading">Apricot (#FCCFA6)</span>
-            </div>
-            <div className="flex items-center gap-2 mt-2">
-              <span className="w-5 h-5 rounded-full bg-[#FF337A] border border-white/40 shadow-sm" title="Neon Magenta" />
-              <span className="text-xs font-heading">Neon Magenta (#FF337A)</span>
-            </div>
           </div>
 
           <div>
