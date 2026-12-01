@@ -96,22 +96,20 @@
 
   --animate-content-shift: contentShift 1.5s ease-out forwards;
 
-  @keyframes neon-pulse {
+  --animate-neon-pulse: neon-pulse 3s ease-in-out infinite;
+}
 
-    0%,
-    100% {
-      opacity: 1;
-      filter: brightness(1.2);
-    }
+@keyframes neon-pulse {
 
-    50% {
-      opacity: 0.8;
-      filter: brightness(1);
-    }
+  0%,
+  100% {
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.5)) drop-shadow(0 0 8px rgba(255, 51, 122, 0.4)) drop-shadow(0 0 16px rgba(255, 154, 108, 0.2));
+    opacity: 0.88;
   }
 
-  .animate-neon-pulse {
-    animation: neon-pulse 2s infinite ease-in-out;
+  50% {
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 18px rgba(255, 51, 122, 0.8)) drop-shadow(0 0 32px rgba(255, 154, 108, 0.5));
+    opacity: 1;
   }
 }
 

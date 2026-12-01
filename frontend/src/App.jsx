@@ -1,7 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import MainLayout from './components/Layouts/MainLayout';
-import TwiceLoader from './components/TwiceLoader';
+import TwiceLoader from './components/icons/TwiceLoader';
 
 import NotFound from './pages/NotFound';
 
