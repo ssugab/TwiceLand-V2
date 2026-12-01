@@ -10,7 +10,7 @@ const TwiceLogo = ({ className, glow = false, animated = false }) => {
             xmlns="http://www.w3.org/2000/svg"
             viewBox="38.1 38.5 479.4281045751634 430"
             className={className}
-            style={{ transform: 'scale(1.15)' }}
+            style={{ transform: 'scale(1.20)' }}
             fill={`url(#${gradientId})`} // ← Menggunakan gradasi
         >
             {/* DEFINISI GRADASI & FILTER */}
