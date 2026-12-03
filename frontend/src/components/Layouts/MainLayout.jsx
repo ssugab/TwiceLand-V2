@@ -2,7 +2,7 @@ import React from 'react'
 import { Outlet } from 'react-router-dom';
 import Navbar from '../Navbar'
 //import Footer from '../Footer'
-import CandyBongCursor from '../CandyBongCursor';
+import CandyBongCursor from '../icons/CandyBongCursor';
 
 const MainLayout = ({ children }) => {
   return (

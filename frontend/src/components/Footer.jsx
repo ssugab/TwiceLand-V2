@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, Link } from 'react-router-dom';
 import TwiceLogo from './icons/TwiceLogo';
 import { FaSpotify, FaYoutube, FaInstagram, FaTwitter } from "react-icons/fa";
 
@@ -69,7 +69,7 @@ const Footer = () => {
                 key={label}
                 href={href}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label={label}
                 className={`text-white ${hover} transition-colors duration-300`}
               >
@@ -89,7 +89,7 @@ const Footer = () => {
               <li><a href="#latest-comeback" className="hover:underline">Latest Updates</a></li>
               <li><a href="#latest-updates" className="hover:underline">News & Schedule</a></li>
               <li><a href="#members" className="hover:underline">Nine Members</a></li>
-              <li><a href="/discography" className="hover:underline">Discography</a></li>
+              <li><Link to="/discography" className="hover:underline">Discography</Link></li>
             </ul>
           </div>
 
@@ -117,7 +117,7 @@ const Footer = () => {
 
         {/* Bottom Copyright */}
         <div className="pt-8 border-t border-white/20 flex flex-col sm:flex-row items-center justify-between text-xs text-white/80 font-body gap-4">
-          <p>© {new Date().getFullYear()} Twiceland. Unofficial Fan Project.</p>
+          <p>© {new Date().getFullYear()} Twiceland. Made by Xeloz.</p>
           <p className="font-heading">TWICE & JYP Entertainment.</p>
         </div>
 
