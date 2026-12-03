@@ -3,22 +3,6 @@ import twiceBetweenImage from '../assets/images/twice-betweenjpg.jpg';
 import misamoImage from '../assets/images/misamo.png';
 import concertImage from '../assets/images/220425-TWICE-4TH-WORLD-TOUR-III-IN-JAPAN-Press-Photos-documents-7.jpeg';
 
-/**
- * Data Berita & Kalender Terpusat (Centralized Mock Data):
- * 
- * Data ini terstruktur persis menyerupai skema tabel database PostgreSQL ('updates'):
- * - id: integer / uuid
- * - year: string
- * - month: string
- * - day: string
- * - weekday: string
- * - date: string
- * - title: string
- * - excerpt: string
- * - category: string
- * - member: string
- * - image: string / url
- */
 export const allUpdatesData = [
   // --- TAHUN 2026 (Tahun Berjalan / Current Era) ---
   {
