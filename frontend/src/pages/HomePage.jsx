@@ -1,8 +1,9 @@
 import React from 'react'
 import Hero from '../components/Hero'
-import LatestComeback from '../components/LatestComeback'
-import LatestUpdate from '../components/LatestUpdate'
-import Members from '../components/MembersSection'
+import LatestComeback from '../components/homepage/LatestComeback'
+import LatestUpdate from '../components/homepage/LatestUpdate'
+import AlbumsSection from '../components/AlbumsSection'
+import Members from '../components/Members/MembersSection'
 import Footer from '../components/Footer'
 
 const HomePage = () => {
@@ -12,6 +13,7 @@ const HomePage = () => {
       <Hero />
       <LatestComeback />
       <LatestUpdate />
+      <AlbumsSection />
       <Members />
       <Footer />
 

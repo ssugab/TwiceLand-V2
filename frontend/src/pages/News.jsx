@@ -2,15 +2,6 @@ import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { allUpdatesData, ALL_MONTHS } from '../data/newsData';
 
-/**
- * News Page Component (`/news`)
- * 
- * Halaman arsip mandiri yang memuat seluruh riwayat berita & agenda TWICE:
- * 1. Filter Multi-Tahun: All, 2026, 2024, 2023.
- * 2. Filter Kategori: All, World Tour, Release, Solo Project, Sub-Unit, Milestone.
- * 3. Search Bar: Pencarian judul dan teks berita secara instan.
- * 4. Layout responsif dengan padding-top khusus agar tidak tertutup Navbar fixed.
- */
 const News = () => {
   const [selectedYear, setSelectedYear] = useState('All');
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -43,18 +34,18 @@ const News = () => {
     <div className="pt-28 pb-32 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto min-h-screen text-matteblack">
 
       {/* Header Halaman News */}
-      <div className="mb-10 pb-6 border-b-2 border-black/10">
+      <div className="mb-10 pb-6">
         <div className="flex items-center gap-3 mb-2">
           <span className="w-8 h-[3px] bg-accent" />
           <span className="text-xs md:text-sm font-heading tracking-widest uppercase text-accent font-bold">
-            Archived Eras & Media Hub
+            NEWS
           </span>
         </div>
         <h1 className="text-4xl sm:text-6xl font-title text-matteblack tracking-tight">
           TWICE News & Timeline
         </h1>
         <p className="mt-2 text-sm sm:text-base text-matteblack/80 font-body max-w-2xl">
-          Arsip berita lengkap, jadwal tur dunia, rilis diskografi, dan sejarah pencapaian TWICE dari tahun ke tahun.
+          Complete News and Timeline of TWICE
         </p>
       </div>
 
@@ -68,15 +59,15 @@ const News = () => {
           </span>
           <input
             type="text"
-            placeholder="Cari berita atau agenda..."
+            placeholder="Find news or schedule..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-11 pr-4 py-3 rounded-2xl bg-black/5 border border-black/10 focus:outline-none focus:ring-2 focus:ring-accent font-body text-sm"
+            className="w-full pl-11 pr-4 py-3 rounded bg-black/5 border border-black/10 focus:outline-none focus:ring-2 focus:ring-accent font-body text-sm"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-matteblack/50 hover:text-matteblack px-2 py-1"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-matteblack/50 hover:text-matteblack px-2 py-1 hover:bg-matteblack/5 rounded-xl"
             >
               Clear
             </button>
@@ -98,8 +89,8 @@ const News = () => {
                   key={year}
                   onClick={() => setSelectedYear(year)}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-heading font-bold transition-all cursor-pointer ${isActive
-                      ? 'bg-matteblack text-white shadow-md'
-                      : 'text-matteblack/70 hover:text-matteblack'
+                    ? 'bg-matteblack text-white shadow-md'
+                    : 'text-matteblack/70 hover:text-matteblack'
                     }`}
                 >
                   {year}

@@ -1,8 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import MainLayout from '../components/Layouts/MainLayout';
-import MemberCard from '../components/MembersCard';
-import ProfileDetail from './ProfileDetail';
+import MemberCard from '../components/Members/MembersCard';
+import ProfileDetail from '../components/Members/ProfileDetail';
 import TwiceLoader from '../components/icons/TwiceLoader';
 import { memberService } from '../services/memberApi';
 import { useApi } from '../hooks/useApi';
@@ -46,13 +45,17 @@ const Profile = () => {
     };
 
     return (
-        <MainLayout>
+        <>
             <section className="min-h-screen bg-matteblack pt-32 pb-28 px-4 sm:px-6 md:px-12">
                 <div className="max-w-7xl mx-auto">
                     {/* Header */}
-                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-6 border-b border-white/20">
+                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-6 border-b border-accent2">
                         <div>
-                            <h1 className="text-4xl sm:text-5xl md:text-6xl font-heading text-offwhite">
+                            <h1 className="text-4xl sm:text-5xl md:text-6xl font-heading text-offwhite leading-none bg-clip-text text-transparent inline-block animate-gradient-vibrant drop-shadow-[0_4px_16px_rgba(255,95,162,0.3)]"
+                                style={{
+                                    backgroundImage: "var(--gradient-twice)",
+                                    backgroundSize: "200% 200%"
+                                }}>
                                 TWICE Profiles
                             </h1>
                             <p className="mt-3 text-sm sm:text-base text-offwhite/75 font-body max-w-xl">
@@ -107,7 +110,7 @@ const Profile = () => {
 
             {/* Pop-Up Modal otomatis muncul jika URL berisi /profile/:slug */}
             <ProfileDetail member={selectedMember} onClose={handleCloseModal} />
-        </MainLayout>
+        </>
     );
 };
 
