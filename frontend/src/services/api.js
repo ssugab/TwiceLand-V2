@@ -1,27 +1,7 @@
-/** const API_URL = import.meta.env.VITE_API_URL || 'http://twiceland-api.test/api';
-
-
-/**  Mengambil data update dari laravel pgsql    
-
-export async function getUpdatesFromApi() {
-    try {
-        const res = await fetch(`${API_URL}/updates`);
-        if (!res.ok) {
-            throw new Error(`HTTP Error: ${res.status}`);
-        }
-        const data = await res.json();
-        return data;
-    } catch (error) {
-        console.warn("Gagal terhubung ke laravel API, menggunakan data cadangan offline", error);
-        return null;
-    }
-
-} */
-
 import axios from 'axios';
 
 export const api = axios.create({
-    baseURL: import.meta.env.VITE_API_URL || 'http://twiceland-api.test/api/v1',
+    baseURL: import.meta.env.VITE_API_URL,
     headers: { Accept: 'application/json' },
     timeout: 10000,
 });
