@@ -12,14 +12,14 @@ const AlbumsSection = () => {
   const { data, loading, error, retry } = useAlbums();
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const albums = Array.isArray(data) ? data.slice(0, 6) : [];
+  const albums = Array.isArray(data) ? data.slice(0, 4) : [];
   const safeIndex = activeIndex < albums.length ? activeIndex : 0;
   const activeAlbum = albums[safeIndex];
 
   return (
     <section
       id="discography-preview"
-      className="relative bg-accent text-offwhite py-24 pt-2 sm:px-6 md:px-12 overflow-hidden"
+      className="relative bg-accent text-offwhite py-30 pt-2 sm:px-6 md:px-12 overflow-hidden"
     >
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
@@ -171,11 +171,11 @@ const AlbumsSection = () => {
                     className="space-y-5"
                   >
                     <div className="flex flex-wrap items-center gap-3">
-                      <span className="px-3 py-1 rounded text-xs font-heading font-bold tracking-wider uppercase bg-accent2/50 text-accent2 border border-accent2/40">
+                      <span className=" py-1 rounded text-xs font-heading font-bold tracking-wider uppercase text-offwhite border-b-3 border-offwhite">
                         {formatAlbumType(activeAlbum.album_type)}
                       </span>
                       {activeAlbum.release_date && (
-                        <span className="text-xs sm:text-sm font-display-bold tracking-wider text-accent2">
+                        <span className="text-xs sm:text-sm font-mayeka tracking-wider text-offwhite border-b-3 border-accent">
                           {activeAlbum.release_date}
                         </span>
                       )}
@@ -194,13 +194,13 @@ const AlbumsSection = () => {
                     <div className="flex flex-wrap items-center gap-4 pt-2">
                       <Link
                         to={`/discography/${activeAlbum.slug}`}
-                        className="px-6 py-3 rounded-lg bg-[#FF5FA2] hover:bg-[#FF9A6C] text-matteblack font-heading text-xs sm:text-sm uppercase tracking-wider font-bold transition-colors duration-300 shadow-lg"
+                        className="px-6 py-3 rounded bg-matteblack hover:bg-[#FF9A6C] text-accent font-heading text-xs sm:text-sm uppercase tracking-wider font-bold transition-colors duration-300 shadow-lg"
                       >
-                        VIEW TRACKLIST →
+                        VIEW TRACKLIST
                       </Link>
                       <Link
                         to="/discography"
-                        className="px-6 py-3 rounded-lg border border-white/20 hover:border-[#FF5FA2] text-offwhite font-heading text-xs sm:text-sm uppercase tracking-wider font-bold transition-colors duration-300"
+                        className="px-6 py-3 rounded border border-matteblack hover:border-offwhite hover:text-accent2 text-offwhite hover:bg-accent2/50 font-heading text-xs sm:text-sm uppercase tracking-wider font-bold transition-colors duration-300"
                       >
                         ALL DISCOGRAPHY
                       </Link>
